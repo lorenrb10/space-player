@@ -10,6 +10,8 @@ const progressContainer = document.getElementById('progress-container');
 const title = document.getElementById('title');
 const cover = document.getElementById('cover');
 
+const menu = document.getElementById('menu-buttons')
+
 const songs = ['Equatorial Complex', 'Galactic Rap', 'Mesmerizing Galaxy'];
 let songIndex = 0;
 
@@ -75,3 +77,24 @@ progressContainer.addEventListener('click', setProgress);
 
 // Auto-play next song after current song
 audio.addEventListener('ended', nextSong);
+
+// Play songs from menu
+songs.forEach((song) => {
+    const menu = document.createElement('button');
+    menu.classList.add('menu');
+    menu.innerText = song;
+    menu.addEventListener('click', () => {
+        stopSounds();
+        document.getElementById(song).play();
+    });
+    document.getElementById('menu-buttons').appendChild(menu);
+});
+
+function stopSong() {
+    songs.forEach((song) => {
+        const track = document.getElementById(song);
+
+        track.pause();
+        track.currentTime = 0;
+    });
+}
