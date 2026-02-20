@@ -84,7 +84,7 @@ songs.forEach((song) => {
     menu.classList.add('menu');
     menu.innerText = song;
     menu.addEventListener('click', () => {
-        stopSounds();
+        stopSong();
         document.getElementById(song).play();
     });
     document.getElementById('menu-buttons').appendChild(menu);
